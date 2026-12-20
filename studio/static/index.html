@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta id="studioScope" name="studio-scope" content="__STUDIO_SCOPE__">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151614">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="把灵感变成画面。优化提示词，生成属于你的高质量图像作品。">
+  <title>图像工作室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23d5f46a'/%3E%3Cpath d='M13 14h22v6H19v6h13v6H19v7h-6z' fill='%23151614'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/workspace/embed/studio/styles.css?v=4">
+  <script src="/workspace/embed/studio/app.js?v=4" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/><path d="m20 2 .7 2.3L23 5l-2.3.7L20 8l-.7-2.3L17 5l2.3-.7L20 2Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 7a7 7 0 0 1 11.6-1L20 9M4 15l2.2 3A7 7 0 0 0 17.8 17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h10a7 7 0 0 1 0 14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9L12 3Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="/workspace/embed/studio/" aria-label="图像工作室首页">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">STUDIO<span class="brand-divider"></span><span class="brand-chinese">图像工作室</span></span>
+    </a>
+    <div class="header-right" style="gap:12px"><span class="workspace-label">GPT IMAGE WORKSPACE</span><span id="connectionStatus" class="connection-status is-loading"><span class="status-dot"></span><span>正在连接</span></span></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="control-panel" aria-label="创作设置">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR NEXT FRAME</p><h1>从一个想法开始。</h1></div><span class="heading-spark" aria-hidden="true"><svg><use href="#i-spark"/></svg></span></div>
+
+      <div id="creationMode" class="mode-switch" role="group" aria-label="创作模式"><button id="generateModeButton" type="button" aria-pressed="true">生图</button><button id="editModeButton" type="button" aria-pressed="false">改图</button></div>
+      <form id="generationForm" autocomplete="off" novalidate>
+        <section id="editImageSection" class="form-section edit-image-section" aria-labelledby="editImageLabel" hidden>
+          <div class="section-label"><label id="editImageLabel" for="sourceImageInput">参考图片</label><span class="step-number">1–8 张</span></div>
+          <input id="sourceImageInput" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <p id="referenceGuidance" class="reference-guidance">默认按图 1 的比例输出，点击缩略图星标可切换。请在描述中说明图 1、图 2 等各自的作用。</p>
+          <div id="editImagePicker" class="reference-picker" role="group" tabindex="0" aria-label="添加参考图片" aria-describedby="referencePasteHint">
+            <div id="editImageEmpty" class="edit-image-empty"><button id="chooseImageButton" class="button button-soft" type="button">选择图片</button><span>可多选 PNG、JPEG 或 WebP</span></div>
+            <div id="editImagePreview" hidden><div id="sourceImageList" class="reference-list" aria-label="已选择的参考图片"></div><div class="reference-toolbar"><span id="sourceImageSummary" role="status" aria-live="polite"></span><div><button id="addSourceImagesButton" class="button-text" type="button">继续添加</button><button id="clearSourceImagesButton" class="button-text" type="button">清空</button></div></div></div>
+            <p id="referencePasteHint" class="reference-paste-hint">点击此区域后，按 Ctrl+V（Mac 按 ⌘V）粘贴图片。</p>
+          </div>
+          <p class="reference-limit">转换后合计不超过 50 MiB。</p>
+        </section>
+        <section class="form-section prompt-section" aria-labelledby="promptLabel">
+          <div class="section-label"><label id="promptLabel" for="prompt">描述你的画面</label><span class="step-number">01</span></div>
+          <div class="prompt-wrap"><textarea id="prompt" name="prompt" maxlength="10000" spellcheck="false" placeholder="想象一个画面……&#10;例如：雨后的东京街角，霓虹灯倒映在路面，一位撑透明伞的行人，电影胶片质感。" aria-describedby="promptHint promptCount"></textarea><div class="prompt-bottom"><span id="promptHint">主体、场景、光线，越具体越好</span><span id="promptCount">0 / 10,000</span></div></div>
+          <div class="prompt-actions"><button id="optimizeButton" class="button button-soft" type="button" disabled><svg aria-hidden="true"><use href="#i-spark"/></svg><span>优化提示词</span></button><button id="undoButton" class="button-text undo-button" type="button" hidden><svg aria-hidden="true"><use href="#i-undo"/></svg>撤销优化</button><span id="optimizeHint" class="subtle-note">保留想法，补充画面细节</span></div>
+          <div class="inspiration-row"><span>试试</span><button type="button" class="inspiration-chip" data-example="portrait">电影感肖像</button><button type="button" class="inspiration-chip" data-example="product">产品摄影</button><button type="button" class="inspiration-chip" data-example="illustration">奇想插画</button></div>
+        </section>
+
+        <section class="form-section model-section" aria-labelledby="modelLabel">
+          <div class="section-label"><label id="modelLabel" for="modelSelect">图像模型</label><span class="step-number">02</span></div>
+          <div class="select-wrap model-select-wrap"><svg class="field-leading-icon" aria-hidden="true"><use href="#i-image"/></svg><select id="modelSelect" name="model" disabled aria-describedby="modelHint"><option value="">正在获取可用模型…</option></select><svg class="select-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+          <div class="model-note"><p id="modelHint">选择图像模型，画面设置会随模型调整。</p><button id="refreshModelsButton" class="icon-button" type="button" aria-label="刷新模型列表" title="刷新模型列表"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+          <div id="catalogNotice" class="inline-notice" role="status" hidden></div>
+        </section>
+
+        <section class="form-section parameters-section" aria-labelledby="parametersLabel">
+          <div class="section-label"><h2 id="parametersLabel">画面设置</h2><span class="step-number">03</span></div>
+          <div id="editSizeSettings" class="edit-size-settings" hidden><label class="parameter-label" for="editSizeMode">输出尺寸模式</label><div class="select-wrap"><select id="editSizeMode" name="size_mode" aria-describedby="editOutputHint"><option value="reference">参考图片比例</option><option value="fixed">固定比例</option></select><svg class="select-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></div><p id="editOutputHint" class="parameter-hint" role="status" aria-live="polite">请先添加参考图片。</p></div>
+          <div id="primaryParameters" class="parameter-fields"></div>
+          <p id="automaticParameters" class="automatic-parameters"><svg aria-hidden="true"><use href="#i-sliders"/></svg>参数将由所选模型自动匹配</p>
+          <details id="advancedSettings" class="advanced-settings" hidden><summary><span><svg aria-hidden="true"><use href="#i-sliders"/></svg>更多设置</span><svg class="details-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div id="advancedParameters" class="parameter-fields"></div></details>
+        </section>
+
+        <div class="generation-actions"><button id="generateButton" class="button button-primary generate-button" type="submit" disabled><svg aria-hidden="true"><use href="#i-spark"/></svg><span>生成图片</span><svg class="generate-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="generation-footnote">让每一个想法，都有自己的画面。</p></div>
+      </form>
+      <div id="messageBox" class="message-box" role="status" aria-live="polite" hidden></div>
+    </aside>
+
+    <section class="canvas-panel" aria-label="创作结果">
+      <div class="canvas-toolbar"><div class="canvas-heading"><span class="canvas-tab">创作画布<span></span></span><span id="resultMeta" class="result-meta">等待你的第一个灵感</span></div><div class="canvas-tools"><button id="reuseButton" class="button-text" type="button" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>复用设置</span></button><button id="expandButton" class="icon-button" type="button" aria-label="放大查看图片" title="放大查看" hidden><svg aria-hidden="true"><use href="#i-expand"/></svg></button><a id="downloadButton" class="button button-download" href="#" download hidden><svg aria-hidden="true"><use href="#i-download"/></svg><span>下载原图</span></a></div></div>
+
+      <div id="canvas" class="canvas">
+        <div id="emptyState" class="empty-state"><div class="empty-art" aria-hidden="true"><div class="art-outline art-outline-one"></div><div class="art-outline art-outline-two"></div><div class="art-card"><div class="art-orbit"></div><div class="art-sun"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><span class="art-grain"></span></div><div class="art-corner"><svg><use href="#i-spark"/></svg></div></div><p class="eyebrow">A LITTLE IMAGINATION GOES A LONG WAY</p><h2>画面还没出现，<br>想象已经开始。</h2><p class="empty-description">在左侧写下你的想法，<br class="mobile-break">让图像模型把它变成作品。</p><div class="empty-capabilities"><span><svg aria-hidden="true"><use href="#i-spark"/></svg>提示词优化</span><span><svg aria-hidden="true"><use href="#i-image"/></svg>高质量生图</span><span><svg aria-hidden="true"><use href="#i-download"/></svg>原图下载</span></div></div>
+
+        <div id="taskState" class="task-state" hidden aria-live="polite"><div class="task-animation" aria-hidden="true"><span></span><span></span><span></span><svg><use href="#i-spark"/></svg></div><p id="taskEyebrow" class="eyebrow">MAKING ROOM FOR YOUR IDEA</p><h2 id="taskTitle">正在生成画面</h2><p id="taskDescription">模型正在创作，请稍候。你可以保持此页面打开。</p><div class="task-time"><span class="status-dot"></span><span id="taskElapsed">已等待 0 秒</span></div><button id="resumeTaskButton" class="button button-soft" type="button" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg>继续查看任务</button></div>
+
+        <div id="resultState" class="result-state" hidden><div class="result-image-wrap"><img id="resultImage" alt="生成的图片" decoding="async"><button id="imageExpandButton" class="image-expand-button" type="button" aria-label="放大查看图片"><svg aria-hidden="true"><use href="#i-expand"/></svg></button></div><div id="resultThumbnails" class="result-thumbnails" hidden></div><details class="result-details"><summary><span><span class="success-dot"></span><span id="resultCaption">画面已生成</span></span><span class="result-details-toggle">查看提示词<svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p id="resultPrompt"></p></details></div>
+      </div>
+
+      <section class="history-section" aria-labelledby="historyLabel"><div class="history-heading"><h2 id="historyLabel"><svg aria-hidden="true"><use href="#i-clock"/></svg>最近创作<span id="historyCount">0</span></h2><button id="clearHistoryButton" class="button-text" type="button" hidden>清空记录</button></div><p class="history-privacy">仅当前员工账号可见 · 保留 7 天，过期自动删除</p><div id="historyEmpty" class="history-empty">你最近 7 天的作品，会收纳在这里。</div><div id="historyList" class="history-list" aria-label="最近生成的图片"></div></section>
+      <footer class="canvas-footer"><span>图像工作室 · 为每一个想象留一帧。</span><span>POWERED BY GPT IMAGE</span></footer>
+    </section>
+  </main>
+
+  <dialog id="imageDialog" class="image-dialog"><form method="dialog"><button class="dialog-close icon-button" aria-label="关闭大图"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form><img id="dialogImage" alt="生成图片的完整预览"><a id="dialogDownload" class="button button-download" href="#" download><svg aria-hidden="true"><use href="#i-download"/></svg>下载原图</a></dialog>
+  <noscript><div class="noscript-notice">请启用 JavaScript 后使用图像工作室。</div></noscript>
+</body>
+</html>

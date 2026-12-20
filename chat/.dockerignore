@@ -1,0 +1,8 @@
+*
+!package*.json
+!*.mjs
+!workspace.js
+!vite.config.js
+!index.html
+!src/
+!public/

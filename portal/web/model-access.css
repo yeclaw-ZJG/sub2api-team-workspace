@@ -1,0 +1,9 @@
+.astra-defaults{flex-wrap:wrap}
+.astra-list .data td:last-child,.astra-list .data th:last-child{width:126px}
+.astra-list .data td:first-child{width:28%;overflow-wrap:anywhere}
+.astra-list .data td .tag{margin:2px 4px 2px 0}
+.astra-list .data td .btn{white-space:nowrap}
+@media(max-width:720px){
+ .astra-list .data tbody tr>td:first-child,.astra-list .data tbody tr>td:last-child{width:100%}
+ .astra-list .data td .btn{min-height:40px}
+}

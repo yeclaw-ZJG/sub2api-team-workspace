@@ -1,0 +1,306 @@
+{
+  "models": [
+    {
+      "id": "gpt-image-2",
+      "label": "gpt-image-2",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [
+        {
+          "value": "png",
+          "label": "PNG · 原图"
+        }
+      ],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high",
+        "output_format": "png"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.5",
+      "label": "gpt-image-2.5",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [
+        {
+          "value": "png",
+          "label": "PNG · 原图"
+        }
+      ],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high",
+        "output_format": "png"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.5-flare",
+      "label": "gpt-image-2.5-flare",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [
+        {
+          "value": "png",
+          "label": "PNG · 原图"
+        }
+      ],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high",
+        "output_format": "png"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.5-sunburst",
+      "label": "gpt-image-2.5-sunburst",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        },
+        {
+          "value": "auto",
+          "label": "自动画质"
+        },
+        {
+          "value": "medium",
+          "label": "中等画质"
+        },
+        {
+          "value": "low",
+          "label": "快速预览"
+        }
+      ],
+      "formats": [
+        {
+          "value": "png",
+          "label": "PNG · 原图"
+        }
+      ],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high",
+        "output_format": "png"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.6",
+      "label": "gpt-image-2.6",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "label": "gpt-image-2.6-flare",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high"
+      },
+      "status": "configured"
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "label": "gpt-image-2.6-sunburst",
+      "sizes": [
+        {
+          "value": "3840x2160",
+          "label": "4K · 横向 16:9 · 3840 × 2160"
+        },
+        {
+          "value": "1024x1024",
+          "label": "1K · 方形 · 1024 × 1024"
+        },
+        {
+          "value": "2048x2048",
+          "label": "2K · 方形 · 2048 × 2048"
+        },
+        {
+          "value": "2160x3840",
+          "label": "4K · 竖向 9:16 · 2160 × 3840"
+        }
+      ],
+      "qualities": [
+        {
+          "value": "high",
+          "label": "高质量"
+        }
+      ],
+      "formats": [],
+      "backgrounds": [],
+      "supports": {
+        "n": false
+      },
+      "defaults": {
+        "size": "3840x2160",
+        "quality": "high"
+      },
+      "status": "configured"
+    }
+  ]
+}

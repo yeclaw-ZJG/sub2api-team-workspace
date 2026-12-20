@@ -1,0 +1,52 @@
+# Only used by deploy.py sandbox. No production environment file is loaded.
+services:
+  sandbox-db:
+    image: postgres:17-alpine
+    restart: "no"
+    networks: [sub2]
+    environment:
+      POSTGRES_DB: lab
+      POSTGRES_USER: lab_owner
+      POSTGRES_PASSWORD_FILE: /run/lab/db_admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - ./${SECRET_DIR}/db_admin_password:/run/lab/db_admin_password:ro
+      - ./database/sandbox.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - lab-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","lab_owner","-d","lab"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  sub2-mock:
+    image: python:3.13-slim
+    command: ["python","-B","/tests/mock_sub2.py"]
+    networks: [sub2]
+    read_only: true
+    volumes: ["./tests:/tests:ro"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 2s
+      timeout: 4s
+      retries: 15
+  verify:
+    image: ${COMPOSE_PROJECT_NAME}-portal:1
+    profiles: [test]
+    command: ["python","-B","/tests/acceptance.py"]
+    networks: [sub2,private]
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN}
+      WORKSPACE_MODE: sandbox
+      PGHOST: sandbox-db
+      PGDATABASE: lab
+      PGUSER: lab_owner
+      OWNER_NAME: ${OWNER_NAME}
+    volumes:
+      - ./tests:/tests:ro
+      - ./${SECRET_DIR}:/run/lab:ro
+    read_only: true
+networks:
+  sub2:
+    internal: true
+volumes:
+  lab-db: {}

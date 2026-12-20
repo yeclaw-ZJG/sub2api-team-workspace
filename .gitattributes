@@ -1,0 +1,6 @@
+* -text
+*.patch diff
+*.md diff
+*.sql diff
+*.py diff
+*.otf binary
