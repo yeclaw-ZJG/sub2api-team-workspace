@@ -2,13 +2,23 @@
 
 # Sub2API 企业工作台与管理后台
 
-[独立下载 v0.1.0](https://github.com/yeclaw-ZJG/sub2api-team-workspace/releases/tag/v0.1.0) · [部署指南](Sub2联部署指南.md) · [来源和许可](NOTICE.md)
+**v0.2.32**　[下载独立 ZIP](https://github.com/yeclaw-ZJG/sub2api-team-workspace/releases/download/v0.2.32/sub2api-team-workspace-v0.2.32.zip) · [SHA-256](https://github.com/yeclaw-ZJG/sub2api-team-workspace/releases/download/v0.2.32/sub2api-team-workspace-v0.2.32.zip.sha256) · [发布记录](https://github.com/yeclaw-ZJG/sub2api-team-workspace/releases/tag/v0.2.32)
+
+更新中文、英文及离线部署指南。沿用原版工作台应用、数据库结构和费用口径。新接入和已有工作台分别给出部署与复核步骤，已验证官方数据库升级后的员工、项目和账单流程。
+
+[中文部署指南](Sub2联部署指南.md) · [English deployment guide](DEPLOY.en.md) · [来源和许可](NOTICE.md)
 
 适合希望统一管理员工用量、模型权限和项目预算的团队。可单独部署，无需安装其他 yeclaw 项目。请先在隔离沙盒中体验，再接入正式数据库。
 
 **首次部署请先打开 [部署指南.html](部署指南.html)**，也可以直接读 [Sub2 联部署指南](Sub2联部署指南.md)。两份指南内容相同。解压后请保留目录结构，包括以点开头的文件。
 
 本包面向已经运行 Sub2API 的企业。工作台复用本单位 Sub2 的 PostgreSQL、模型分组和上游通道。它提供员工注册审批、Key 自助管理、角色与分组权限、Astra 模型授权、项目和额度、费用明细与导出、项目复盘、操作记录、对话和生图。计费数据来自本单位 Sub2，只统计工作台签发的 Key。
+
+## 已安装 v0.1.0 的工作台
+
+本版没有新的工作台数据库迁移。主站升到 v0.2.32 后，可继续使用原工作台。保留原账号、卷、配置和服务密码，先按指南第 9 节备份，再按第 5 和第 8 节核对数据库、Key 同步和一笔样例费用。已有实例不需要重新生成密码或重复开站。
+
+在官方 307 条迁移构建的 PostgreSQL 17.12 临时库和独立沙盒中分别完成 14 个场景，包括模型授权、账单归集、预算暂停、对话及图像隔离。另验证 4 个分组的 8K 单价保留。运行了本地应用进程及模拟上游，Compose 验证覆盖两套配置，未运行完整容器栈或真实付费模型。
 
 ## 先选使用方式
 
@@ -29,7 +39,7 @@ python3 deploy.py smoke
 ## 正式部署前
 
 - 接入主机需要 Linux、Python 3.10 或更高版本、Docker Engine 和带有 `up --wait` 的 Docker Compose 插件。首次构建需访问容器镜像仓库、PyPI 和 npm，或由运维提供对应缓存。
-- 联调基线为原版 Sub2API 0.2.30、PostgreSQL 17、Redis 7。工作台使用标准 Sub2 接口及数据库结构，其他版本先做只读预检。一个 PostgreSQL 集群按一个工作台实例规划。
+- 本轮用原版 Sub2API 0.2.32 的数据库结构和 PostgreSQL 17 验证，原站的 Redis 配置保持不变。工作台使用标准 Sub2 接口及数据库结构，其他版本先做只读预检。一个 PostgreSQL 集群按一个工作台实例规划。
 - 新建一个没有历史 Key 和用量的 Sub2 普通用户，准备可用分组、公司 HTTPS 域名和本单位的计费单位换算值。正式接入前备份 Sub2 数据库与角色。
 - 员工在 `/workspace/` 登录，模型客户端使用同一域名的 `/v1`。请限制原 Sub2 直连入口，避免绕过工作台的 Astra 权限判断。
 - 压缩包只提供工作台源码、部署配置、安装与验收脚本、数据库结构、字体和文档。接收方自行准备 Sub2 实例、证书、上游服务和本机凭据。

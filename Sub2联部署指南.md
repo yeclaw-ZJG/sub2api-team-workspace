@@ -2,6 +2,10 @@
 
 # 企业工作台与 Sub2 联部署指南
 
+适配 Sub2API v0.2.32。已安装 v0.1.0 工作台时，保留原数据库、服务密码、配置和数据卷。工作台本次无新增迁移，主站升级后按第 5 节预检，再按第 8 节复核。首次接入请从第 1 节开始。
+
+[English deployment guide](DEPLOY.en.md)
+
 本指南给负责接收、部署和验收的运维人员使用。推荐在已有 Sub2API 的 Linux 服务器上新增工作台，沿用现有 Sub2 网关、PostgreSQL、Redis、分组和上游通道。工作台单独运行，使用新的员工账号与专属 Key。
 
 > **上线前请确认三件事。** 已备份本单位 Sub2 数据库及角色，已创建无历史用量和 Key 的专属普通用户，已规划员工只能经过工作台调用受控模型。首次部署会向所选 Sub2 数据库写入对象和新 Key，请先完成只读预检。
@@ -38,7 +42,7 @@
 
 ### 确认环境与网络
 
-联调基线为原版 Sub2API 0.2.30、PostgreSQL 17 和 Redis 7。需要已运行的 Sub2、健康的 PostgreSQL 15 或更高版本、Linux、Python 3.10 或更高版本和带有 `up --wait`、`pull --policy` 的 Docker Compose 插件。首次构建需要容器镜像仓库、PyPI、npm 或等效内部镜像源。工作台不直接连接 Redis。
+本轮用原版 Sub2API 0.2.32 的数据库结构和 PostgreSQL 17 验证，原站的 Redis 配置保持不变。需要已运行的 Sub2、健康的 PostgreSQL 15 或更高版本、Linux、Python 3.10 或更高版本和带有 `up --wait`、`pull --policy` 的 Docker Compose 插件。首次构建需要容器镜像仓库、PyPI、npm 或等效内部镜像源。工作台不直接连接 Redis。
 
 先在 **现有 Sub2 的 Compose 目录** 运行以下命令。示例中的服务名为 `sub2api`、`postgres`，数据库名为 `sub2api`，数据库安装账号为 `postgres`。先用实际名称替换。
 
@@ -98,9 +102,9 @@ WHERE name IN ('文字通用', '图像生成', '项目专用') AND deleted_at IS
 下载 GitHub Release 中的独立 ZIP 和同名 .sha256 校验文件，放在同一目录。正式版目录与原 Sub2 目录分开，禁止直接覆盖 Sub2 的 Compose 或环境文件。
 
 ```bash
-sha256sum -c sub2api-team-workspace-v0.1.0.zip.sha256
-unzip sub2api-team-workspace-v0.1.0.zip
-cd sub2api-team-workspace-v0.1.0
+sha256sum -c sub2api-team-workspace-v0.2.32.zip.sha256
+unzip sub2api-team-workspace-v0.2.32.zip
+cd sub2api-team-workspace-v0.2.32
 sha256sum -c SHA256SUMS
 python3 deploy.py verify-files
 python3 deploy.py init
@@ -373,4 +377,4 @@ python3 deploy.py sandbox-down
 
 验收脚本只在演示容器内运行，校验数据库身份后再写入模拟记录。预期 14 组通过，覆盖注册审批、角色、主子 Key、Astra、项目、费用、额度、离职、会话、内嵌对话和生图。它会改变演示库的模型默认值并留下模拟历史记录。请先运行验收，再修改演示管理员密码或演示策略。模拟图片和文字只用于检查接口流程。
 
-**验证边界。** 已核对原版 Sub2API 0.2.30 独立实例的安装、签发 Key、模型目录、分组授权、额度及模拟流水归集。真实上游可用模型、成本字段的商业含义、企业域名证书和客户端行为由接收方按第 8 节完成最终验收。
+**验证边界。** 在按官方 Sub2API 0.2.32 全部 307 条迁移建立的 PostgreSQL 17.12 临时库和沙盒中分别完成 14 个场景。核对了重复安装、员工与项目权限、密钥停用、用量归集、对话及生图隔离。官方结构中 5 笔模拟用量按归属入账，4 个分组的 8K 单价未变。使用本机进程和模拟上游验证，Compose 完成配置检查。真实模型、费用口径、企业证书和反代仍需按第 8 节验收。
