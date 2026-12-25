@@ -1,4 +1,4 @@
-**源头中转 [yeclaw.cc](https://yeclaw.cc)**
+**源头中转 [yeclaw.cc](https://www.yeclaw.cc/?aff=NQ7VQ4Q8)**
 
 # 企业工作台与 Sub2 联部署指南
 
