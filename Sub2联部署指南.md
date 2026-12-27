@@ -2,7 +2,7 @@
 
 # 企业工作台与 Sub2 联部署指南
 
-适配 Sub2API v0.2.32。已安装 v0.1.0 工作台时，保留原数据库、服务密码、配置和数据卷。工作台本次无新增迁移，主站升级后按第 5 节预检，再按第 8 节复核。首次接入请从第 1 节开始。
+适配 Sub2API v0.2.33。已安装 v0.1.0 或 v0.2.32 工作台时，保留原数据库、服务密码、配置和数据卷。工作台本次无新增迁移，主站升级后按第 5 节预检，再按第 8 节复核。首次接入请从第 1 节开始。
 
 [English deployment guide](DEPLOY.en.md)
 
@@ -42,7 +42,7 @@
 
 ### 确认环境与网络
 
-本轮用原版 Sub2API 0.2.32 的数据库结构和 PostgreSQL 17 验证，原站的 Redis 配置保持不变。需要已运行的 Sub2、健康的 PostgreSQL 15 或更高版本、Linux、Python 3.10 或更高版本和带有 `up --wait`、`pull --policy` 的 Docker Compose 插件。首次构建需要容器镜像仓库、PyPI、npm 或等效内部镜像源。工作台不直接连接 Redis。
+本轮用原版 Sub2API 0.2.33 的数据库结构和 PostgreSQL 17 验证，原站的 Redis 配置保持不变。需要已运行的 Sub2、健康的 PostgreSQL 15 或更高版本、Linux、Python 3.10 或更高版本和带有 `up --wait`、`pull --policy` 的 Docker Compose 插件。首次构建需要容器镜像仓库、PyPI、npm 或等效内部镜像源。工作台不直接连接 Redis。
 
 先在 **现有 Sub2 的 Compose 目录** 运行以下命令。示例中的服务名为 `sub2api`、`postgres`，数据库名为 `sub2api`，数据库安装账号为 `postgres`。先用实际名称替换。
 
@@ -102,9 +102,9 @@ WHERE name IN ('文字通用', '图像生成', '项目专用') AND deleted_at IS
 下载 GitHub Release 中的独立 ZIP 和同名 .sha256 校验文件，放在同一目录。正式版目录与原 Sub2 目录分开，禁止直接覆盖 Sub2 的 Compose 或环境文件。
 
 ```bash
-sha256sum -c sub2api-team-workspace-v0.2.32.zip.sha256
-unzip sub2api-team-workspace-v0.2.32.zip
-cd sub2api-team-workspace-v0.2.32
+sha256sum -c sub2api-team-workspace-v0.2.33.zip.sha256
+unzip sub2api-team-workspace-v0.2.33.zip
+cd sub2api-team-workspace-v0.2.33
 sha256sum -c SHA256SUMS
 python3 deploy.py verify-files
 python3 deploy.py init
@@ -377,4 +377,4 @@ python3 deploy.py sandbox-down
 
 验收脚本只在演示容器内运行，校验数据库身份后再写入模拟记录。预期 14 组通过，覆盖注册审批、角色、主子 Key、Astra、项目、费用、额度、离职、会话、内嵌对话和生图。它会改变演示库的模型默认值并留下模拟历史记录。请先运行验收，再修改演示管理员密码或演示策略。模拟图片和文字只用于检查接口流程。
 
-**验证边界。** 在按官方 Sub2API 0.2.32 全部 307 条迁移建立的 PostgreSQL 17.12 临时库和沙盒中分别完成 14 个场景。核对了重复安装、员工与项目权限、密钥停用、用量归集、对话及生图隔离。官方结构中 5 笔模拟用量按归属入账，4 个分组的 8K 单价未变。使用本机进程和模拟上游验证，Compose 完成配置检查。真实模型、费用口径、企业证书和反代仍需按第 8 节验收。
+**验证边界。** 在按官方 Sub2API 0.2.33 全部 308 条迁移建立的 PostgreSQL 17.12 临时库和沙盒中分别完成 14 个场景。核对了重复安装、员工与项目权限、密钥停用、用量归集、对话及生图隔离。官方结构中 5 笔模拟用量按归属入账，4 个分组的 8K 单价未变。使用本机进程和模拟上游验证，Compose 完成配置检查。真实模型、费用口径、企业证书和反代仍需按第 8 节验收。
