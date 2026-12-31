@@ -1,12 +1,12 @@
 **源头中转 [yeclaw.cc](https://www.yeclaw.cc/?aff=NQ7VQ4Q8)**
 
-# Team Workspace for Sub2API v0.2.33
+# Team Workspace for Sub2API v0.2.34
 
 [Chinese deployment guide](Sub2联部署指南.md) · [Offline handbook](部署指南.html) · [License and attribution](NOTICE.md)
 
 Use one existing Sub2API installation to manage employees, API keys, approved groups, model access, project budgets, usage reports, chat and image generation. Install this service separately from Sub2API. Keep a single workspace instance for each database. No other yeclaw add-on is required.
 
-This release targets [Sub2API v0.2.33](https://github.com/Wei-Shaw/sub2api/tree/efc24fdc0bc22376cb0c5652960c4637269155b9). The workspace database objects, billing rules and application services are unchanged from v0.1.0. If you are upgrading an existing v0.1.0 or v0.2.32 workspace, keep the existing workspace credentials, database and volumes. Recheck compatibility after upgrading Sub2API. Skip the first-time initialization steps.
+This release targets [Sub2API v0.2.34](https://github.com/Wei-Shaw/sub2api/tree/73c6954c498473e98a166d2143d5653dae8458d3). The workspace database objects, billing rules and application services are unchanged from v0.1.0. If you are upgrading an existing v0.1.0, v0.2.32 or v0.2.33 workspace, keep the existing workspace credentials, database and volumes. Recheck compatibility after upgrading Sub2API. Skip the first-time initialization steps.
 
 ## 1. Verify the download
 
@@ -14,9 +14,9 @@ Download both release assets into the same directory. On Linux run the following
 
 ```bash
 set -eu
-sha256sum -c sub2api-team-workspace-v0.2.33.zip.sha256
-unzip sub2api-team-workspace-v0.2.33.zip
-cd sub2api-team-workspace-v0.2.33
+sha256sum -c sub2api-team-workspace-v0.2.34.zip.sha256
+unzip sub2api-team-workspace-v0.2.34.zip
+cd sub2api-team-workspace-v0.2.34
 sha256sum -c SHA256SUMS
 python3 deploy.py verify-files
 ```
@@ -78,4 +78,4 @@ Expose the workspace on `/workspace/` and the model gateway on `/v1` of the same
 
 ## Verification scope
 
-The release was checked against 308 official migrations on PostgreSQL 17.12. The sandbox and a separate migrated database each passed 14 application scenarios with synthetic users and a local model simulator. The second run also checked isolation of five usage rows and preservation of four group image prices. Both Compose configurations passed validation. The tests ran local processes without a Docker daemon, public DNS, external email, payment or real model calls.
+The release was checked against 309 official migrations on PostgreSQL 17.12. The sandbox and a separate migrated database each passed 14 application scenarios with synthetic users and a local model simulator. The second run also checked isolation of five usage rows and preservation of four group image prices. Both Compose configurations passed validation. The tests ran local processes without a Docker daemon, public DNS, external email, payment or real model calls.
